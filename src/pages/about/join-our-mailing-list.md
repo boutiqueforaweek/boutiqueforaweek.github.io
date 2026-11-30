@@ -4,8 +4,21 @@ description: "Sign up for Boutique for a Week email updates. Get sale dates, ear
 permalink: /about/join-our-mailing-list/
 ---
 
-Thank you for your interest in joining the Boutique For A Week mailing list. Members of our mailing list receive occasional emails about upcoming sales.
+Sign up below for emails about upcoming Boutique for a Week sales. See our [Privacy Policy](/privacy-policy/) for how we use your email address.
 
-_Our policy is to never share your email address with, or sell it to, any person outside of Boutique For A Week. Please see our_ _[Privacy Policy](/privacy-policy/)_ page for more information.
+<div class="newsletter-form">
+{% include subscription-form.html %}
+</div>
 
-Click to [join our mailing list](https://www.mysalemanager.net/mal_start.aspx?partnercode=BFAW). After you've entered your email address, please check your email. You will receive an automatic email requesting that you confirm your subscription. You will not be successfully added until you've confirmed your subscription. Thanks!
+<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<script>
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
+  window.LOCALE = 'en';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = 'The information provided is invalid. Please review the field format and try again.';
+  window.REQUIRED_ERROR_MESSAGE = 'This field cannot be left blank.';
+  window.GENERIC_INVALID_MESSAGE = window.EMAIL_INVALID_MESSAGE;
+  window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected' } };
+  var AUTOHIDE = false;
+</script>
+<script src="https://sibforms.com/forms/end-form/build/main.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
