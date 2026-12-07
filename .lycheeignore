@@ -1,0 +1,2 @@
+# Google Maps serves the directions page to visitors but returns 403 to Lychee.
+^https://www\.google\.com/maps/dir/\?api=1&destination=Metro%20Life%20Church%2C%20910%20South%20Winter%20Park%20Drive%2C%20Casselberry%2C%20FL%2032707$
