@@ -15,15 +15,15 @@ on:
         - debug
   schedule:
     # GENERATED:start schedule
-    # sale_start=2026-09-13 — do not edit; run `npm run gen:workflow`
-    - cron: "0 7 13 9 *"
-    - cron: "0 4 14 9 *"
-    - cron: "0 4 15 9 *"
-    - cron: "0 4 16 9 *"
-    - cron: "0 4 17 9 *"
-    - cron: "0 4 18 9 *"
-    - cron: "0 21 19 9 *"
-    - cron: "0 17 20 9 *"
+    # sale_start=2027-04-11 — do not edit; run `npm run gen:workflow`
+    - cron: "0 7 11 4 *"
+    - cron: "0 4 12 4 *"
+    - cron: "0 4 13 4 *"
+    - cron: "0 4 14 4 *"
+    - cron: "0 4 15 4 *"
+    - cron: "0 4 16 4 *"
+    - cron: "0 21 17 4 *"
+    - cron: "0 17 18 4 *"
     # GENERATED:end schedule
 permissions:
   contents: read
