@@ -16,14 +16,14 @@ const STATIC = {
     "Shop Orlando's best kids consignment sale. Gently used children's clothing, toys, baby gear and more at up to 80% off retail in Casselberry, FL.",
   url: "https://boutiqueforaweek.com",
   email: "info@boutiqueforaweek.com",
-  sale_start: "2026-09-13",
+  sale_start: "2027-04-11",
   // Manual fallback for the pre-sale registration phases (01_before–05_before),
   // used until the sale week begins. During the sale week the stage is derived from
   // the date (see lib/sale-schedule.js); after it, that resolves to 13_saturday.
   // When switching to 05_before: update the Google Business Profile — set main hours
   // for sale week (per-weekday: public day 1 4-10pm, day 2 12-9pm, half-off 10am-5pm,
   // others closed) and post a GBP Event with the sale dates. Clear hours after pickup.
-  sale_stage: "04_before",
+  sale_stage: "01_before",
   times: {
     dropoff_day1: "4:00 p.m. - 9:00 p.m.",
     dropoff_day2: "10:00 a.m. - 12:00 p.m.",
