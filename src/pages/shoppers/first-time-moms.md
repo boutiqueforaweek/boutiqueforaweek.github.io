@@ -8,7 +8,9 @@ eleventyNavigation:
   order: 2
 ---
 
-{% if site.sale_stage != '13_saturday' %}
+{% if site.sale_stage == '01_before' %}
+Pregnant moms, moms with children under 1, and foster or adopting moms are eligible to shop the pre-sale. Registration opens soon!
+{% elsif site.sale_stage != '13_saturday' %}
 Pregnant moms, moms with children under the age of 1, and foster or adopting moms may register to shop early by clicking [HERE](https://www.mysalemanager.net/mom_start.aspx?partnercode=BFAW).
 {% endif %}
 
