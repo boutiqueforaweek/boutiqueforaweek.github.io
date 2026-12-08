@@ -40,7 +40,7 @@ The stage copy lives in `src/_includes/sale/*.html`, one file per message type, 
 | `src/pages/shoppers/moms-night-out.md` | `/shoppers/moms-night-out/` | `sale/moms_night.html` |
 
 `src/pages/register.md` also shows/hides the actual registration links by stage
-(Volunteer + New/Expecting Moms links during `01`–`04`; New Consignor links only in
+(Volunteer + New/Expecting Moms links during `02`–`04`; New Consignor links only in
 `02`; Restocking Consignor links only in `03`).
 
 ### Conditional (hide forward-looking dates after the sale)
