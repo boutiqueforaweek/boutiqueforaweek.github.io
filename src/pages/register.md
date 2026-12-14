@@ -1,7 +1,7 @@
 ---
 title: Register
 seo_title: "Register to Consign or Volunteer"
-description: "Register as a consignor or volunteer for Boutique for a Week's next children's consignment sale in Casselberry, FL. Sign up today to sell or get early shopping access."
+description: "Check registration dates and learn how to consign, volunteer, or shop early at Boutique for a Week's children's consignment sale in Casselberry, FL."
 permalink: /register/
 layout: default
 section: register
