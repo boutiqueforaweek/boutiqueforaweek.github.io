@@ -8,14 +8,18 @@ eleventyNavigation:
   noDropdown: true
 ---
 
-![The Boutique for a Week girls](/img/the-girls.webp){.img-fluid width="480" height="320" loading="lazy"}
+Boutique for a Week is owned and operated by the Volkman family. Our mission is to help Central Florida families make the most of their budgets, give quality children’s items a second life, and build a welcoming community of shoppers, consignors, and volunteers.
 
-In 2008, two sisters and their mom (Kristen, Kelly, and Sandie) dreamed of starting a business they could run together. They were inspired to create Boutique For A Week, a children's consignment sale that would offer great bargains as well as consigning opportunities to local families. After the first sale in November 2008, Boutique For A Week quickly found its niche in the community.
+As a family, we love bringing our community together through each sale and providing an affordable way for families to shop and consign as their children grow.
 
-For five years, the trio ran the sale together. Then Kristen took over as sole proprietor. Still, it remained a family business with her three young daughters participating each sale week. Many long-time sale-goers can attest to watching these little girls grow into teenagers and young adults. The sale grew too, welcoming thousands of families, providing amazing bargains, and accumulating incredibly loyal shoppers, volunteers, and consignors.
+<img src="/img/volkman-family-sale-sharp.webp" alt="The Volkman family at Boutique for a Week" class="img-fluid" width="480" height="320" loading="lazy" decoding="async" eleventy:ignore>
 
-![Kendall & Kristen](/img/kendall-kristen.webp){.img-fluid width="480" height="391" loading="lazy"}
+## Our History
 
-Now, the sale has expanded, and so have its needs. In 2021, long-time family friend Kendall took on the role of Sale Manager. She brings her next generation of children to participate with Mom in the sale. Boutique For A Week's goals will remain the same: to serve families in the Central Florida community and beyond with consignment sales and opportunities.
+In 2008, Kristen, her sister Kelly, and their mom Sandie dreamed of starting a business they could run together. Their first Boutique for a Week sale that November gave local families a place to buy and sell quality children’s items at affordable prices. The sale quickly became a cherished Central Florida tradition.
 
-![Family Photo](/img/volkman-family.webp){.img-fluid width="482" height="646" loading="lazy"}
+After five years of running the sale together, Kristen became the sole owner and continued growing the sale with her family and the support of loyal shoppers, volunteers, and consignors.
+
+In 2021, the Volkman family took over Boutique for a Week from Kristen. Kendall and Albert are grateful to carry forward what Kristen and her family built and to continue serving Central Florida families for years to come.
+
+<img src="/img/kendall-kristen-original.webp" alt="Kendall &amp; Kristen" class="img-fluid" width="480" height="391" loading="lazy" decoding="async" eleventy:ignore>

@@ -10,9 +10,9 @@ If you are a first-time Consignor (or just need a reminder) you may be wondering
 
 ![](/img/blog/FAQ_Fridays-pick-up.png)
 
-1\. Find your Consignor code in numerical order on the clothing racks. If you can’t find your code, see a Volunteer!
+1\. Find your Consignor number in numerical order on the clothing racks. If you can’t find your number, see a Volunteer!
 
-2\. Look for your Consignor code on a box or bag, also arranged in numerical order.
+2\. Look for your Consignor number on a box or bag, also arranged in numerical order.
 
 3\. Look for any large toys or pieces of equipment.
 

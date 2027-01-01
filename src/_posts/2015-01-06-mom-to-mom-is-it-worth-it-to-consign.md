@@ -15,7 +15,7 @@ But say you are finally getting rid of all your baby stuff. You’re wondering i
 
 As we cleaned toys, checked batteries, and tagged clothes late into the night, she kept asking me if all this work was going to be worth the effort. I promised her (over and over again) she would be so glad she did.
 
-The end of the story? Well, each day a Consignor can check her earnings on the Boutique For A Week website. By the time the Pre-Sale was over, my sister-in-law had made hundreds of dollars. Her “hourly wage” for work put in compared to money received was so high she was already planning what she could consign the next sale. She was hooked. And after you give it a try, you probably will be too.
+The end of the story? Well, each day Consignors can check their earnings on the Boutique For A Week website. By the time the Pre-Sale was over, my sister-in-law had made hundreds of dollars. Her “hourly wage” for work put in compared to money received was so high she was already planning what she could consign the next sale. She was hooked. And after you give it a try, you probably will be too.
 
 There are other great benefits to consigning, beyond the money you earn. You can shop early, declutter your house, and even donate your unsold items at sale end. As a repeat Consignor, these are the reasons that keep me happily selling at every sale.
 

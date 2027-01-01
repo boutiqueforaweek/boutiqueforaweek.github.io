@@ -29,6 +29,8 @@ const STATIC = {
     dropoff_day2: "10:00 a.m. - 12:00 p.m.",
     restocking_dropoff: "12:30 p.m. - 2:00 p.m.",
     pickup: "9:30 a.m. - 12:30 p.m.",
+    sponsor_setup: "1:00 p.m. - 5:00 p.m.",
+    sponsor_teardown: "5:00 p.m.",
     vol_8hr: "5:00 p.m. - 9:00 p.m.",
     vol_4hr: "7:00 p.m. - 9:00 p.m.",
     white_tag: "12:00 p.m. - 9:00 p.m.",
@@ -55,6 +57,10 @@ export default function (data) {
     process.env.SALE_STAGE ||
     resolveSaleStage(saleStart, new Date()) ||
     STATIC.sale_stage;
+
+  // Item entry closes the day before Sale Week begins.
+  const itemEntryDeadline = new Date(`${saleStart}T00:00:00Z`);
+  itemEntryDeadline.setUTCDate(itemEntryDeadline.getUTCDate() - 1);
 
   // Parse start date - sale starts on dropoff day, add offsets for other dates
   const startDate = new Date(saleStart + "T16:00:00-04:00");
@@ -120,6 +126,10 @@ export default function (data) {
     sale_start: saleStart,
     sale_stage: saleStage,
     times: STATIC.times,
+    item_entry_deadline: `11:59 p.m. on ${itemEntryDeadline.toLocaleDateString("en-US", {
+      dateStyle: "full",
+      timeZone: "UTC",
+    })}`,
     schedule: {
       start: startDate,
       dropoff,

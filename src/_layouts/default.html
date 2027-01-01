@@ -7,6 +7,7 @@
 <div class="container mt-lg-5">
   {% include header.html %}
   <div class="row g-0">
+    {% unless fullWidth %}
     <div id="col_left" class="d-none d-lg-block col-lg-3 p-5">
       {%- assign nav = collections.all | eleventyNavigation -%}
       {%- assign top = nil -%}
@@ -35,6 +36,9 @@
           {%- if sub.children.size > 0 %}
       <p class="menu-heading">{{ sub.key }}</p>
       <ul>
+            {%- if sub.showInSidebarGroup %}
+        <li><a href="{{ sub.url }}">{{ sub.key }}</a></li>
+            {%- endif %}
             {%- for leaf in sub.children %}
               {%- if leaf.showWhen == nil or leaf.showWhen == site.sale_stage %}
         <li><a href="{{ leaf.url }}">{{ leaf.key }}</a></li>
@@ -46,7 +50,8 @@
       {%- endif %}
       <img src="{{ image }}" alt="{{ section }} section" class="img-fluid mt-5" width="{{ image_width }}" height="{{ image_height }}" loading="lazy" />
     </div>
-    <div id="col_right" class="col-12 col-lg-9">
+    {% endunless %}
+    <div id="col_right" class="col-12 {% if fullWidth %}bfaw-sponsor-full{% else %}col-lg-9{% endif %}">
       <div>
         {% include breadcrumb.html %}
         {%- unless hide_h1 %}<h1>{{ page_title }}</h1>{%- endunless %}

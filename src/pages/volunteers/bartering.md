@@ -12,9 +12,9 @@ eleventyNavigation:
 
 Have a unique service to offer or a product we might need? Often non-traditional venues bless us more than you can imagine! Below please find a list of our specific needs.
 
-## Cooperative Advertising
+## Cooperative Promotion
 
-If you have a website or publication and allow Boutique For A Week to place a banner ad on your site or print ad in your publication, we will allow you to place an ad on our site or will exchange for volunteer hours.
+If you have a website or publication and allow Boutique For A Week to feature the sale on your website or in your publication, we can feature your business on our site or exchange for volunteer hours.
 
 ## Sorting at end of the sale
 

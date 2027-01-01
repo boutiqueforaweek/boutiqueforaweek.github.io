@@ -1,0 +1,14 @@
+{
+  "name": "bfaw-sponsorship-api",
+  "account_id": "a8d8df0f92cdce17e624e9eb4cda8a78",
+  "main": "worker.mjs",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {"ALLOWED_ORIGINS": "https://boutiqueforaweek.com"},
+  "ratelimits": [
+    {"name": "RATE_LIMIT", "namespace_id": "27010181", "simple": {"limit": 3, "period": 60}},
+    {"name": "GLOBAL_LIMIT", "namespace_id": "27010182", "simple": {"limit": 12, "period": 60}}
+  ],
+  "observability": {"enabled": false}
+}

@@ -1,0 +1,156 @@
+<div class="sponsor-application sponsor-impact" style="max-width: 760px; margin: 0 auto">
+  <p><a href="/about/sponsorship-opportunities/">← Back to sponsorship opportunities</a></p>
+  <p class="sponsor-eyebrow">Spring 2027 · Metro Life Church</p>
+  <h2>Tell us about your business</h2>
+  <p id="application-intro">Tell us a little about your business and which sponsorship you’re interested in. We’ll check availability and get back to you with next steps. No payment is due with this application.</p>
+  
+  <style>
+    .sponsor-application .application-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;margin-bottom:1rem}
+    .sponsor-application label {display:block;font-weight:bold;margin-bottom:.25rem}
+    .sponsor-application input,.sponsor-application select,.sponsor-application textarea {width:100%;padding:.65rem;border:1px solid #9f9179;border-radius:.3rem;color:#6d5647;background:#fff;font:inherit;min-height:44px}
+    .sponsor-application input:focus,.sponsor-application select:focus,.sponsor-application textarea:focus {outline:2px solid #b62041;outline-offset:2px}
+    .sponsor-application fieldset {border:0;border-top:1px solid #d9d7bd;padding:1rem 0 0;margin:1.25rem 0 0;min-width:0}
+    .sponsor-application legend {color:#684913;font-size:1.15rem;font-weight:bold;float:none;width:auto;padding-right:.5rem}
+    .sponsor-application .application-wide {grid-column:1/-1}
+  </style>
+  <form id="sponsor-application" method="post" data-endpoint="{{ sponsorApplicationEndpoint }}">
+    <p class="sponsor-small">* Required fields</p>
+    <div id="app-package-choice"><label for="sponsor-package">Sponsorship package *</label>
+    <select id="sponsor-package" name="package" required>
+      <option value="">Select a package</option>
+      <option value="presenting-venue">Presenting Venue Sponsor — $5,000</option>
+      <option value="community-venue">Community Venue Sponsor — $1,000</option>
+      <option value="sponsor-bundle">Sponsor Table Bundle — $250</option><option value="weeklong-table">Weeklong sponsor table — $125</option><option value="two-day-table">Two-day sponsor table — $75</option>
+    </select></div>
+    <div id="app-locked-choice" hidden><p class="sponsor-small">Your selected sponsorship</p><p id="app-locked-label" class="sponsor-price"></p><input type="hidden" id="app-locked-package" name="package" disabled></div>
+    <fieldset>
+      <legend>Business information</legend>
+      <div class="application-fields">
+        <div><label for="business-name">Business name *</label><input id="business-name" name="business_name" autocomplete="organization" required maxlength="150"></div>
+        <div><label for="business-category">Type of business / industry *</label><input id="business-category" name="business_category" required maxlength="150" placeholder="e.g. children's clothing, photography"></div>
+        <div class="application-wide"><label for="business-description">Tell us what your business offers *</label><textarea id="business-description" name="business_description" rows="4" required maxlength="1500"></textarea></div>
+        <div><label for="business-website">Website</label><input id="business-website" name="website" type="url" autocomplete="url" placeholder="https://"></div>
+        <div><label for="business-facebook">Facebook</label><input id="business-facebook" name="facebook" maxlength="250" placeholder="Page name or link"></div>
+        <div><label for="business-instagram">Instagram</label><input id="business-instagram" name="instagram" maxlength="250" placeholder="@handle or link"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Primary contact</legend>
+      <div class="application-fields">
+        <div><label for="contact-name">Contact name *</label><input id="contact-name" name="contact_name" autocomplete="name" required maxlength="150"></div>
+        <div><label for="contact-email">Email *</label><input id="contact-email" name="contact_email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div><label for="contact-phone">Phone</label><input id="contact-phone" name="contact_phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>About your sponsorship</legend>
+      <div class="application-fields">
+        <div class="application-wide"><label for="sponsor-goals">What would you like to promote?</label><textarea id="sponsor-goals" name="promotion" rows="3" maxlength="1000"></textarea></div>
+        <div class="application-wide" id="app-table-details"><label for="sponsor-table">Sponsor table needs or preferences</label><textarea id="sponsor-table" name="table_needs" rows="3" maxlength="1000" placeholder="Products, space needs, accessibility or electricity requests"></textarea></div>
+        <div class="application-wide"><label for="sponsor-questions">Anything else we should know?</label><textarea id="sponsor-questions" name="notes" rows="3" maxlength="1000"></textarea></div>
+      </div>
+    </fieldset>
+    <p id="app-terms" class="sponsor-small">We’ll confirm availability and check for competing businesses before accepting payment. Submitting this form does not reserve a table or sponsorship.</p>
+    <div hidden aria-hidden="true"><label for="app-website-check">Leave this blank</label><input id="app-website-check" name="website_check" tabindex="-1" autocomplete="off"></div>
+    <button class="btn sponsor-cta" id="sponsor-submit" type="submit" disabled>Submit application</button>
+    <p id="application-result" role="status" tabindex="-1" hidden style="margin-top: 1rem"></p>
+    <button class="btn sponsor-cta" id="new-sponsor-application" type="button" hidden>Start another application</button>
+    <noscript><p>Please enable JavaScript to complete this form.</p></noscript>
+  </form>
+</div>
+<script>
+(() => {
+  const form = document.getElementById('sponsor-application');
+  const select = document.getElementById('sponsor-package');
+  const result = document.getElementById('application-result');
+  const button = document.getElementById('sponsor-submit');
+  const newButton = document.getElementById('new-sponsor-application');
+  const requested = new URLSearchParams(location.search).get('package');
+  const chosen = requested === 'vendor-bundle' ? 'sponsor-bundle' : requested;
+  const paid = {website: 'Website sponsor — $75', email: 'Email sponsor — $75', flyer: 'Shopping bag flyers — $60'};
+  const isPaid = Object.hasOwn(paid, chosen);
+  const endpoint = form.dataset.endpoint;
+  const setResult = text => { result.textContent = text; result.hidden = false; result.focus(); };
+  if (isPaid) {
+    document.getElementById('app-package-choice').hidden = true;
+    select.disabled = true;
+    document.getElementById('app-locked-choice').hidden = false;
+    document.getElementById('app-locked-label').textContent = paid[chosen];
+    const locked = document.getElementById('app-locked-package');
+    locked.disabled = false;
+    locked.value = chosen;
+    document.getElementById('application-intro').textContent = 'Share the details we’ll need to feature your business. Next, you’ll pay through Square.';
+    document.getElementById('app-table-details').hidden = true;
+    document.getElementById('sponsor-table').disabled = true;
+    document.getElementById('app-terms').textContent = 'We’ll use the information you provide to arrange your sponsorship once payment is received.';
+  } else if (['presenting-venue', 'community-venue', 'sponsor-bundle', 'weeklong-table', 'two-day-table'].includes(chosen)) select.value = chosen;
+  button.textContent = isPaid ? 'Continue to Square' : 'Submit application';
+  // Only a receipt reference, offer and checkout URL are stored locally, never contact details.
+  const pendingKey = 'bfaw-sponsor-submission:' + (isPaid ? chosen : 'application');
+  let reference = crypto.randomUUID();
+  let receipt;
+  try { receipt = JSON.parse(sessionStorage.getItem(pendingKey)); } catch { /* Storage may be unavailable. */ }
+  const saveReceipt = value => { try { sessionStorage.setItem(pendingKey, JSON.stringify(value)); } catch { /* In-memory guard still applies. */ } };
+  const showUncertain = () => setResult('We couldn’t confirm whether your details reached our team. Please contact kendall@boutiqueforaweek.com with reference ' + reference + ' before submitting again.');
+  const showManualSuccess = () => { setResult('Thanks for applying! We’ll be in touch about availability and next steps.'); newButton.hidden = false; };
+  const validCheckout = value => { const u = new URL(value); return u.protocol === 'https:' && u.hostname === 'square.link' ? u.href : null; };
+  if (receipt?.reference) reference = receipt.reference;
+  if (receipt?.state === 'uncertain') showUncertain();
+  if (receipt?.state === 'submitted') showManualSuccess();
+  if (receipt?.state === 'checkout') { button.textContent = 'Continue to Square'; button.formNoValidate = true; }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (receipt?.state === 'checkout') {
+      const checkout = validCheckout(receipt.checkout);
+      if (checkout) location.assign(checkout);
+      return;
+    }
+    if (receipt?.state === 'uncertain' || receipt?.state === 'submitted') return;
+    if (!form.reportValidity()) return;
+    if (!endpoint) { setResult('This form is unavailable right now. Please contact kendall@boutiqueforaweek.com.'); return; }
+    button.disabled = true;
+    receipt = {state:'uncertain', reference};
+    saveReceipt(receipt);
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.reference = reference;
+      const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), signal:AbortSignal.timeout(20000)});
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) {
+        // Only an explicit server rejection known to occur before the provider call may be retried.
+        if ([400,403,405,415,429,503].includes(response.status)) {
+          receipt = null;
+          try { sessionStorage.removeItem(pendingKey); } catch { /* No stored receipt. */ }
+          setResult('Your application was not submitted. Please check your details and try again, or contact our team.');
+          return;
+        }
+        throw new Error('Submission uncertain.');
+      }
+      if (isPaid) {
+        const checkout = validCheckout(payload.checkout);
+        if (!checkout) throw new Error('Invalid checkout.');
+        receipt = {state:'checkout', reference, checkout};
+        saveReceipt(receipt);
+        location.assign(checkout);
+      } else {
+        receipt = {state:'submitted', reference};
+        saveReceipt(receipt);
+        form.reset();
+        showManualSuccess();
+      }
+    } catch { showUncertain(); }
+    finally { button.disabled = receipt?.state === 'uncertain' || receipt?.state === 'submitted'; }
+  });
+  newButton.addEventListener('click', () => {
+    receipt = null;
+    reference = crypto.randomUUID();
+    try { sessionStorage.removeItem(pendingKey); } catch { /* No receipt stored. */ }
+    newButton.hidden = true;
+    result.hidden = true;
+    button.disabled = !endpoint;
+    select.focus();
+  });
+  form.addEventListener('input', () => { if (!receipt) result.hidden = true; });
+  button.disabled = !endpoint || receipt?.state === 'uncertain' || receipt?.state === 'submitted';
+})();
+</script>

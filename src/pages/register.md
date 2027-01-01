@@ -33,7 +33,7 @@ eleventyNavigation:
 </ul>
 {% endif %}
 
-## The deadline for item entry is 11:59 p.m. on the Saturday before Sale Week.
+## The deadline for item entry is {% include policy/tagging-deadline.html %}.
 
 You can still print your tags after the tagging deadline, but you may not enter additional items.
 

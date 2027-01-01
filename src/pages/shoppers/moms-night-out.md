@@ -10,11 +10,11 @@ eleventyNavigation:
 
 {% if site.sale_stage != '13_saturday' %}## We are excited to bring back Mom's Night Out for our {{ site.dates.season_year }} Sale!{% endif %}
 
-{% if site.sale_stage != '13_saturday' %}Join us for a fun and extended night of shopping catering to moms on {{ site.dates.moms_night }}{% endif %} The event will include music, special vendors, and giveaways. {% capture _moms_night %}{% include sale/moms_night.html %}{% endcapture %}{{ _moms_night | strip }}
+{% if site.sale_stage != '13_saturday' %}Join us for a fun and extended night of shopping catering to moms on {{ site.dates.moms_night }}{% endif %} The event will include music, sponsor tables, and giveaways. {% capture _moms_night %}{% include sale/moms_night.html %}{% endcapture %}{{ _moms_night | strip }}
 
 ## Did we mention prizes?
 
-We've planned lots of giveaways and will select winners several times per hour!!! You must be present to win, limit one prize per person. Get a sneak peek of our giveaway sponsors and select vendors by checking out our Facebook Events page.
+We've planned lots of giveaways and will select winners several times per hour!!! You must be present to win, limit one prize per person. Get a sneak peek of our giveaway sponsors and businesses with sponsor tables by checking out our Facebook Events page.
 
 Prize winners will be drawn from a raffle. Here are the ways you can earn raffle tickets:
 
@@ -24,7 +24,7 @@ Prize winners will be drawn from a raffle. Here are the ways you can earn raffle
 * Post a picture of our event on Instagram &ndash; Limit 1 ticket
 * RSVP for Mom's Night Out on our Facebook Events page &ndash; Limit 1 ticket
 * Post a photo of the most adorable outfit you can find &ndash; Limit 1 ticket
-* Purchase something from a vendor &ndash; Limit 1 ticket
+* Purchase something from a sponsor at their table &ndash; Limit 1 ticket
 
 ## How do I get my raffle tickets?
 

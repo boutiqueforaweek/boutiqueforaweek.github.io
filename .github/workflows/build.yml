@@ -46,6 +46,10 @@ jobs:
           node-version: 22
           cache: 'npm'
       - name: Build
+        env:
+          BFAW_ENABLE_SQUARE_CHECKOUT: "1"
+          BFAW_REQUIRE_LIVE_SPONSORSHIP: "1"
+          BFAW_SPONSOR_APPLICATION_ENDPOINT: https://bfaw-sponsorship-api.boutique-for-a-week.workers.dev/application
         run: |
           npm install
           npm run build

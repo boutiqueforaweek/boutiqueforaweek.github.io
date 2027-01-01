@@ -22,6 +22,17 @@ layout:
         <h1>Orlando's Best Kids Consignment Sale</h1>
         <p class="tagline">Nearly New has Never Been Better!</p>
         {{ message }}
+        {% if sponsorPlacements.presenting %}
+        <section id="home-presenting-sponsor" class="sponsor-placement sponsor-placement-home" aria-label="Presenting venue sponsor">
+          <div class="sponsor-placement-heading">
+            <h2>Presenting Venue Sponsor</h2>
+            
+          </div>
+          <a class="sponsor-placement-logo" href="{{ sponsorPlacements.presenting.link }}">
+            {% if sponsorPlacements.presenting.image %}<img src="{{ sponsorPlacements.presenting.image }}" alt="{{ sponsorPlacements.presenting.company }}">{% else %}<span>{{ sponsorPlacements.presenting.company }}</span>{% endif %}
+          </a>
+        </section>
+        {% endif %}
       </div>
     </div>
     <div id="newsletter-signup" class="modal fade" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
@@ -40,6 +51,7 @@ layout:
   </div>
   {% include footer.html %}
   <script>
+    {% include subscription-form-loader.js %}
     document.addEventListener('DOMContentLoaded', function() {
       var popup = document.getElementById('newsletter-signup');
       if (!popup) return;
@@ -57,29 +69,7 @@ layout:
 
       // Delay both the popup and its third-party assets so they don't compete with initial page render.
       setTimeout(function() {
-        window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
-        window.LOCALE = 'en';
-        window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
-        window.REQUIRED_ERROR_MESSAGE = "This field cannot be left blank. ";
-        window.GENERIC_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
-        window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected' } };
-        var AUTOHIDE = Boolean(0);
-
-        var sibCss = document.createElement('link');
-        sibCss.rel = 'stylesheet';
-        sibCss.href = 'https://sibforms.com/forms/end-form/build/sib-styles.css';
-        document.head.appendChild(sibCss);
-
-        var sibJs = document.createElement('script');
-        sibJs.src = 'https://sibforms.com/forms/end-form/build/main.js';
-        sibJs.defer = true;
-        document.body.appendChild(sibJs);
-
-        var turnstile = document.createElement('script');
-        turnstile.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-        turnstile.async = true;
-        turnstile.defer = true;
-        document.body.appendChild(turnstile);
+        loadSubscriptionForm();
 
         // Vanilla modal. Bootstrap's modal *CSS* is compiled in, but its JS is
         // not loaded (nav.js replaced the Offcanvas/dropdown JS), so we show and

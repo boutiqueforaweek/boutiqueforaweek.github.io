@@ -1,0 +1,8 @@
+<nav class="tagging-navigation" aria-label="Tagging steps">
+  {%- if previous_url %}
+  <a class="btn" href="{{ previous_url }}">{{ previous_label }}</a>
+  {%- endif %}
+  {%- if next_url %}
+  <a class="btn tagging-navigation-next" href="{{ next_url }}">{{ next_label }}</a>
+  {%- endif %}
+</nav>

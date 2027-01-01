@@ -1,16 +1,14 @@
 ---
 title: Attaching Tags
 description: "Step-by-step guide to attaching tags to your consignment items for Boutique for a Week. Video tutorials and tagging tips for clothing, toys and gear."
-permalink: /consignors/attaching-tags/
+permalink: /consignors/tagging/attach/
 eleventyNavigation:
-  key: "Attaching Tags"
-  parent: "Consignors"
-  order: 4
+  key: "6. Attach Tags"
+  parent: "Tag Your Items"
+  order: 6
 ---
 
 When tags separate from items, everyone loses! We can not sell items without tags because the consignor cannot be properly credited. Help us to sell as many of your items as possible by securely attaching your tags! Please note: Cardstock is REQUIRED for tags.
-
-_Consignors: if you are using a Mac product to enter and print your tags, please be advised that you must not use FIREFOX to print the tags. Please use Chrome or Safari instead!_
 
 ## **Supplies Needed**
 
@@ -70,3 +68,5 @@ Toys can be some of the easiest items to tag! This video will show you how to ta
 * On items with multiple pieces, like Legos, K'NEX, Littlest Pet Shop, etc - please combine them in a zippered bag for linens or a Ziploc bag that is taped shut.
 * Cribs, swings, and pack 'n plays MUST be assembled by you! We have a high selling record for all assembled cribs! Attach the tag so it will show well when the item is assembled.
 * On large multiple piece items (for example crib and changing table set or car seat with 2 bases), print a duplicate tag, but cross out the price so that the price is only showing on one tag.
+
+{% render tagging-navigation.html, previous_url: "/consignors/tagging/print/", previous_label: "Previous: Print Your Tags", next_url: "/consignors/tagging/", next_label: "Tagging checklist" %}

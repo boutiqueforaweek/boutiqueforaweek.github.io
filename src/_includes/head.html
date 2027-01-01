@@ -88,7 +88,7 @@
           "about": {
             "@id": "https://boutiqueforaweek.com/#localbusiness"
           }
-  {% if page.url == "/" or page.url contains "/events/event-schedule" %}
+  {% if page.url == "/" or page.url == "/events/" %}
         }, {
           "@type": "ChildrensEvent",
           "@id": "https://boutiqueforaweek.com/#{{ site.dates.season_year | downcase | replace: ' ', '-' }}-event",
@@ -156,12 +156,13 @@
       "@type": "FAQPage",
       "mainEntity": [
         {% for item in faq %}
+        {% capture faq_answer %}{{ item.answer }}{% if item.include_item_entry_deadline %} All items must be entered into our tagging system by {{ site.item_entry_deadline }}.{% endif %}{% endcapture %}
         {
           "@type": "Question",
           "name": {{ item.question | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {{ item.answer | jsonify }}
+            "text": {{ faq_answer | jsonify }}
           }
         }{% unless forloop.last %},{% endunless %}
         {% endfor %}

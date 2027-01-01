@@ -4,14 +4,14 @@ description: "Sell used homeschool curriculum and educational materials at Bouti
 permalink: /consignors/consigning-homeschool-curricula/
 eleventyNavigation:
   key: "Homeschool Curricula"
-  parent: "Items to Sell"
-  order: 3
+  parent: "What Can I Sell?"
+  order: 4
 ---
 
 To sell your home schooling curricula at our sale:
 
 * [Register](src/pages/register.md) as a Consignor.
-* [Print your tags online](https://www.mysalemanager.net/g_consignorlogin.aspx) with your code and barcode.
+* [Print your tags online](https://www.mysalemanager.net/g_consignorlogin.aspx) with your number and barcode.
 * Use white cardstock for unsold items you wish to [donate](src/pages/consignors/donating-unsold-items.md) and your [assigned color cardstock](src/pages/consignors/cardstock-color-list.html) for any unsold items you'd like to Pick Up.
 * Follow the guidelines for [Pricing](src/pages/consignors/pricing-recommendations.md) if you have any questions
 * Put all multiple piece materials together in a large (gallon or 2-gallon size) Ziploc.

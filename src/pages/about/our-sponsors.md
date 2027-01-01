@@ -1,5 +1,6 @@
 ---
 title: Our Sponsors
+fullWidth: true
 description: "Meet the local businesses that sponsor Boutique for a Week, Central Florida's premier children's consignment sale in Casselberry, FL."
 permalink: /about/our-sponsors/
 sponsors:
@@ -11,7 +12,7 @@ sponsors:
     image: /img/sponsors/tie-a-bow-on.webp
     link: "https://www.etsy.com/shop/tieabowon/"
     details: "Meet Bethany, the owner and creator behind Tie A Bow On! With over 14 years of experience, Bethany has been handcrafting beautiful boutique-style hair bows designed to add the perfect finishing touch to any outfit.
-From solid, everyday bows in popular styles to stunning one-of-a-kind bows for special occasions, each piece is thoughtfully made with care and attention to detail. Whether it’s for school days, celebrations, or photo-perfect moments, Tie A Bow On has a bow for every occasion. Tie A Bow has been a vendor with BFAW since Fall of 2015."
+From solid, everyday bows in popular styles to stunning one-of-a-kind bows for special occasions, each piece is thoughtfully made with care and attention to detail. Whether it’s for school days, celebrations, or photo-perfect moments, Tie A Bow On has a bow for every occasion. Tie A Bow has been part of BFAW since fall 2015."
   - company: Fun 4 Seminole Kids
     image: /img/sponsors/fun4seminolekids.webp
     link: "https://fun4seminolekids.com/"
@@ -57,7 +58,18 @@ eleventyNavigation:
 
 We are proud to share our sponsors with you. When sponsors are listed, you can click on its logo below to visit its website.
 
-If you are interested in being added as a Sponsor/Vendor please [contact us](mailto:{{ site.email }}?subject=Becoming%20a%20Sponsor) for more details.
+Interested in connecting your family-friendly business with local families? Learn about [sponsorship opportunities](src/pages/about/advertise-with-us.md).
+
+{% if sponsorPlacements.presenting %}
+
+{%- if sponsorPlacements.presenting -%}
+<section id="presenting-sponsor-placement" class="sponsor-placement sponsor-placement-presenting" aria-label="Presenting venue sponsor">
+  <div class="sponsor-placement-heading"><h2>Presenting Venue Sponsor</h2></div>
+  <a class="sponsor-placement-logo" href="{{ sponsorPlacements.presenting.link }}">{% if sponsorPlacements.presenting.image %}<img src="{{ sponsorPlacements.presenting.image }}" alt="{{ sponsorPlacements.presenting.company }}">{% else %}<span>{{ sponsorPlacements.presenting.company }}</span>{% endif %}</a>
+</section>
+{%- endif -%}
+<h2 class="sponsor-directory-heading">Sponsor Directory</h2>
+{% endif %}
 
 <!-- Liquid block tags below use whitespace-control hyphens throughout. Without them
      the rendered tags leave blank lines behind, which end markdown-it's HTML block
@@ -87,3 +99,5 @@ If you are interested in being added as a Sponsor/Vendor please [contact us](mai
     </div>
   </div>
 </div>
+
+<p class="text-center"><a class="btn sponsor-cta" href="/about/sponsorship-opportunities/">Become a Sponsor</a></p>

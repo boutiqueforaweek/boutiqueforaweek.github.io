@@ -4,7 +4,7 @@ description: "Everything you need to know about dropping off consignment items a
 permalink: /consignors/dropping-off/
 eleventyNavigation:
   key: "Drop-off"
-  parent: "Drop/Pick-up"
+  parent: "Drop-off & Pick-up"
   order: 1
 ---
 
@@ -24,7 +24,7 @@ Due to the limited facility space and a desire to serve our Shoppers and Consign
 For your items to sell, they must be seen:
 
 * Crammed racks are challenging to browse.
-* Outdated or stained clothing and bedding clutters already full areas. These items are also automatically removed when discovered.
+* Outdated or stained clothing clutters already full areas. These items are automatically removed when discovered.
 
 We still want to stock all items that are clean, tagged correctly, sale quality, and fit the criteria on the [Items Accepted page](src/pages/consignors/items-accepted.md). Inspecting merchandise ensures the best sale possible for Consignors and Shoppers. While we recognize this will lengthen the time it takes to Drop-off, Consignors who have prepared their items correctly should anticipate an efficient experience.
 
@@ -33,7 +33,7 @@ We still want to stock all items that are clean, tagged correctly, sale quality,
 When you arrive at Drop-off, follow this plan:
 
 * Park your vehicle and unload all items. We suggest wheeling your clothing items in on a stroller, cart, or wagon.
-* Go to the check-in table. Sign your registration confirmation page here and verify all your Consignor information with the available printouts.
+* Go to the check-in area. Sign your registration confirmation page here and verify all your Consignor information.
 * If you are a [White Tag Consignor](src/pages/consignors/white-tag-consignors.md) make sure to check in and verify your status prior to placing your items on the sale's floor.
 * Get in line for the next available attendant at our inspection tables. The attendants will first quickly review your larger items and toys.
 * You will be assigned a Volunteer who will assist you in placing your inspected items in designated places on the sale's floor. Racks, bins, and shelves are clearly labeled, and there are additional Volunteers available to direct you.
@@ -41,12 +41,12 @@ When you arrive at Drop-off, follow this plan:
 * Remember you must assemble cribs, pack 'n plays, and swings.
 * Once all your items are in the proper spots and assembled, we ask that you exit quickly to keep traffic flowing smoothly! We realize that it is VERY tempting to browse, but please refrain and join us at your earliest possible shopping convenience!
 * There will still be Volunteer slots available (see check-in personnel), should you decide that you just have to get back early once you see all the goodies!
-* Because of the nature of set up and the busyness of the sales floor, we do not allow children at Drop-off. It is too challenging to both efficiently place your own items and keep track of kiddos among people carrying large items.
+* For safety reasons, children are not allowed on the sales floor during Drop-off.
 
 ## What YOU can do in advance to prepare for a pleasant, efficient Drop-off experience:
 
 * Schedule and keep your Drop-off appointment.
-* Make certain you have pre-registered online and have received e-mail confirmation. If you lose your email confirmation, bring your ID and consignor code to the sale to shop early.
+* Make certain you have pre-registered online and have received e-mail confirmation. If you lose your email confirmation, bring your ID and consignor number to the sale to shop early.
 * Be certain that items have been properly hung and tagged.
 * Be certain that tags and pieces are secure and cable ties cannot be unzipped.
 * Be certain that tag information is accurate and complete.
@@ -54,9 +54,9 @@ When you arrive at Drop-off, follow this plan:
 * Hint: 24 months and 2T items will be hung on the same rack.
 * Pre-sort like items into boxes or grocery bags, for example one for hats, one for books, etc.
 * Bring 2-3 cardboard boxes to help with sorting at the end of the sale.
-* Pack a supply kit with pens, packing tape, cable ties and safety pins, just in case you arrive and find a tag has wiggled loose! (We cannot give you a tag with your code on it!)
+* Pack a supply kit with pens, packing tape, cable ties and safety pins, just in case you arrive and find a tag has wiggled loose! (We cannot give you a tag with your number on it!)
 
-## Children are NOT permitted on the sales floor during Drop-off.
+## Children are not allowed on the sales floor during Drop-off.
 
 * Drop-off involves too many safety issues to allow children on the sales floor.
 * Please consider this when you schedule your Drop-off appointment.
