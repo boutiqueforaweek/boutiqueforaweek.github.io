@@ -29,6 +29,24 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const maxBytes = 20000;
 const escapeHtml = value => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+// Inline styles and presentation tables render consistently in email clients.
+function sponsorshipEmail({offer, clean, mode, id}) {
+  const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0}).format(offer.price);
+  const wrap = value => escapeHtml(value).replace(/\r?\n/g, '<br>');
+  const section = (title, keys) => `<h2 style="font-family:Georgia,serif;font-size:19px;color:#684913;margin:24px 0 10px">${title}</h2>
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse">${keys.map(key => `<tr><td style="width:35%;padding:10px 12px;border-bottom:1px solid #e4ddce;font-size:13px;font-weight:bold;color:#684913;vertical-align:top">${escapeHtml(fields[key][0])}</td><td style="padding:10px 12px;border-bottom:1px solid #e4ddce;font-size:15px;color:#523e32;vertical-align:top;overflow-wrap:anywhere">${clean[key] ? wrap(clean[key]) : '<span style="color:#827769">Not provided</span>'}</td></tr>`).join('')}</table>`;
+  return `<div style="margin:0;padding:22px 8px;background:#f7f3e8;font-family:Arial,sans-serif;color:#523e32">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #e4ddce;border-radius:8px;overflow:hidden">
+<tr><td style="background:#b62041;color:#fff;padding:20px 24px;font-family:Georgia,serif;font-size:24px;font-weight:bold">Boutique for a Week<br><span style="font:normal 13px Arial,sans-serif">New sponsorship request · Spring 2027</span></td></tr>
+<tr><td style="padding:22px 24px"><div style="background:#f7f3e8;border-radius:6px;padding:16px;margin-bottom:12px"><div style="font-size:13px;font-weight:bold;color:#684913;text-transform:uppercase">Selected sponsorship</div><div style="font: bold 23px Georgia,serif;color:#684913;margin:8px 0">${escapeHtml(offer.name)}</div><div style="font-size:24px;font-weight:bold;color:#b62041">${currency}</div></div>
+<div style="border-left:4px solid #b62041;background:#fdf1f4;padding:12px 14px;font-size:14px;line-height:1.5"><strong>${offer.checkout ? 'Payment pending' : 'Application received'}</strong><br>${escapeHtml(mode)}</div>
+${section('Business information',['business_name','business_category','business_description','website','facebook','instagram'])}
+${section('Primary contact',['contact_name','contact_email','contact_phone'])}
+${section('Sponsorship details',offer.checkout ? ['promotion','notes'] : ['promotion','table_needs','notes'])}
+<p style="margin-top:26px;font-size:12px;color:#827769">Reference: ${escapeHtml(id)}</p></td></tr>
+</table></div>`;
+}
+
 async function readJson(request) {
   if (!request.body || Number(request.headers.get('content-length') || 0) > maxBytes) throw new Error('Body too large');
   const reader = request.body.getReader();
@@ -110,7 +128,7 @@ export function createHandler(send = fetch) {
           replyTo:{email:clean.contact_email},
           subject:'Spring 2027 sponsorship: '+offer.name+(offer.checkout?' (payment pending)':' (application)'),
           textContent:text,
-          htmlContent:'<pre style="white-space:pre-wrap;font:inherit">'+escapeHtml(text)+'</pre>',
+          htmlContent:sponsorshipEmail({offer, clean, mode, id}),
           headers:{IdempotencyKey:id},
         }),
         signal:AbortSignal.timeout(10000),

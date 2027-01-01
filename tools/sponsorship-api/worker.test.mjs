@@ -38,3 +38,14 @@ test('provider error does not redirect to payment',async()=>{
  const f=createHandler(async()=>Response.json({error:'synthetic failure'},{status:500}));
  assert.equal((await f(req(),env)).status,502);
 });
+
+test('formatted email keeps grouping, price and payment status; escapes all submitted content', async()=>{
+ let sent; const handler=createHandler(async(_,init)=>{sent=JSON.parse(init.body);return Response.json({messageId:'mock'})});
+ const response=await handler(req({...valid,business_name:'<img src=x onerror=alert(1)>',notes:'First line\nSecond line'}),env);
+ assert.equal(response.status,200);
+ for (const value of ['Boutique for a Week','Selected sponsorship','$75','Payment pending','Business information','Primary contact','Sponsorship details','First line<br>Second line','&lt;img src=x onerror=alert(1)&gt;']) assert.ok(sent.htmlContent.includes(value),value);
+ assert.ok(!sent.htmlContent.includes('<img src=x')); assert.match(sent.textContent,/Payment pending/);
+ await handler(req({...valid,package:'presenting-venue',table_needs:'Power outlet'}),env);
+ for(const value of ['$5,000','Application received','Table needs','Power outlet']) assert.ok(sent.htmlContent.includes(value),value);
+ assert.ok(!sent.htmlContent.includes('Payment pending'));
+});
