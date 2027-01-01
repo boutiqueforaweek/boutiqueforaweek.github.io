@@ -45,7 +45,6 @@ eleventyNavigation:
       <p class="sponsor-price">$1,000</p>
       <p>Help cover the cost of the venue.</p><p><strong>Includes the Sponsor Table Bundle (with a weeklong sponsor table), plus:</strong></p>
       <ul><li>Priority choice of sponsor table placement, after the Presenting Venue Sponsor and before other sponsors with tables</li><li>Shop first at our Volunteer Shopping Pre-Sale</li><li>Shared venue signage</li><li>Space for your business on our sale flyer</li><li>Featured as a venue sponsor in our emails and on Facebook</li></ul>
-
       <a class="btn sponsor-cta" href="/about/sponsor-application/?package=community-venue">Apply for sponsorship</a>
     </article>
     <article class="sponsor-package" id="sponsor-bundle">
