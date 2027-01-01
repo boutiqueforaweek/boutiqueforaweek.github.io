@@ -855,6 +855,7 @@ a img {
     .sponsor-cta { margin-top: auto; align-self: stretch; }
     ul { padding-left: 1.1rem; line-height: 1.5; margin-bottom: 1rem; }
   }
+  .sponsor-option-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: auto; .sponsor-cta { margin-top: 0; align-self: stretch; } }
   .sponsor-premium { border: 2px solid #b62041; }
   .sponsor-badge { font-size: .85rem; color: #8b2447; font-weight: bold; margin-bottom: .4rem; }
   .sponsor-price { font-size: 1.65rem; font-weight: bold; color: #b62041; line-height: 1.2; margin-bottom: .65rem; }

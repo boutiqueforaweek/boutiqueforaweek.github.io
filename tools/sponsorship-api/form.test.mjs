@@ -22,6 +22,9 @@ test('explicit rejection allows correction without checkout',async()=>{
  const h=harness({send:()=>Response.json({ok:false},{status:400})});await h.submit();assert.equal(h.calls,1);assert.equal(h.storage.has(key),false);assert.equal(h.el('sponsor-submit').disabled,false);
 });
 test('manual success records receipt; a new application must be explicitly started',async()=>{
- const h=harness({query:'?package=weeklong-table',send:()=>Response.json({ok:true})});await h.submit();assert.equal(h.calls,1);assert.equal(h.el('sponsor-submit').disabled,true);assert.equal(h.el('new-sponsor-application').hidden,false);await h.submit();assert.equal(h.calls,1);h.newApp();assert.equal(h.el('sponsor-submit').disabled,false);
+ const h=harness({query:'?package=sponsor-bundle',send:()=>Response.json({ok:true})});await h.submit();assert.equal(h.calls,1);assert.equal(h.el('sponsor-submit').disabled,true);assert.equal(h.el('new-sponsor-application').hidden,false);await h.submit();assert.equal(h.calls,1);h.newApp();assert.equal(h.el('sponsor-submit').disabled,false);
 });
 test('missing endpoint disables the submit control',()=>{const h=harness({endpoint:''});assert.equal(h.el('sponsor-submit').disabled,true);});
+
+test('retired standalone table links cannot preselect an application',()=>{for(const pkg of ['weeklong-table','two-day-table']){const h=harness({query:'?package='+pkg});assert.equal(h.el('sponsor-package').value,'');assert.equal(h.el('sponsor-submit').textContent,'Submit application');}});
+test('combined card choices retain distinct locked sponsorships',()=>{for(const [pkg,label] of [['website','Website sponsor — $75'],['email','Email sponsor — $75']]){const h=harness({query:'?package='+pkg});assert.equal(h.el('app-locked-package').value,pkg);assert.equal(h.el('app-locked-label').textContent,label);assert.equal(h.el('sponsor-submit').textContent,'Continue to Square');}});

@@ -51,7 +51,7 @@ eleventyNavigation:
     <article class="sponsor-package" id="sponsor-bundle">
       <p class="sponsor-badge">Best value</p>
       <h3>Sponsor Table Bundle</h3>
-      <p class="sponsor-price">$250</p><p><strong>Save $85, plus Facebook exposure.</strong></p>
+      <p class="sponsor-price">$250</p>
       <p>Meet local families at the sale and promote your business before and during sale week.</p>
       <ul><li>Weeklong sponsor table</li><li>Linked website listing</li><li>Email sponsorship</li><li>Facebook spotlight</li><li>Up to 750 of your flyers included in shoppers’ bags during the sale</li></ul>
 
@@ -59,12 +59,9 @@ eleventyNavigation:
     </article>
   </div>
   <h2 id="a-la-carte">Individual sponsorship options</h2>
-  <p>Choose any of these options on its own. We’ll check sponsor table availability before taking payment. Website, email and flyer sponsors will share their business details before checking out through Square. Staff meal sponsors can pay right away.</p>
+  <p>Choose any of these options on its own. Website, email and flyer sponsors will share their business details before checking out through Square. Staff meal sponsors can pay right away.</p>
   <div class="sponsor-option-grid">
-    <article class="sponsor-option"><h3>Weeklong sponsor table</h3><p class="sponsor-price">$125</p><p>Meet shoppers at your own table for the full sale week.</p><p><strong>About your sponsor table:</strong> Bring your own table (6 feet or smaller) and choose which sale hours to staff it. You may sell merchandise and handle your own transactions. Children are not allowed at sponsor tables during sale hours.</p><a class="btn sponsor-cta" href="/about/sponsor-application/?package=weeklong-table">Request weeklong sponsor table</a></article>
-    <article class="sponsor-option"><h3>Two-day sponsor table</h3><p class="sponsor-price">$75</p><p>Meet shoppers at your own table for two days of the sale.</p><p><strong>About your sponsor table:</strong> Bring your own table (6 feet or smaller) and choose which sale hours to staff it. You may sell merchandise and handle your own transactions. Children are not allowed at sponsor tables during sale hours.</p><a class="btn sponsor-cta" href="/about/sponsor-application/?package=two-day-table">Request two-day sponsor table</a></article>
-    <article class="sponsor-option"><h3>Website sponsor</h3><p class="sponsor-price">$75</p><p>Your business featured on our Sponsors page, with a link to your website, for up to four months.</p><a class="btn sponsor-cta" href="/about/sponsor-application/?package=website">Choose website</a></article>
-    <article class="sponsor-option"><h3>Email sponsor</h3><p class="sponsor-price">$75</p><p>Your business featured in one of our emails.</p><a class="btn sponsor-cta" href="/about/sponsor-application/?package=email">Choose email</a></article>
+    <article class="sponsor-option"><h3>Website Sponsor or Email Sponsor</h3><p class="sponsor-price">$75 each</p><p><strong>Website sponsor:</strong> Your business featured on our Sponsors page, with a link to your website, for up to four months.</p><p><strong>Email sponsor:</strong> Your business featured in one of our emails.</p><div class="sponsor-option-actions"><a class="btn sponsor-cta" href="/about/sponsor-application/?package=website" aria-label="Choose website sponsorship">Website</a><a class="btn sponsor-cta" href="/about/sponsor-application/?package=email" aria-label="Choose email sponsorship">Email</a></div></article>
     <article class="sponsor-option"><h3>Shopping bag flyers</h3><p class="sponsor-price">$60</p><p>Provide up to 750 of your business flyers for us to include in shoppers’ bags during the sale.</p><a class="btn sponsor-cta" href="/about/sponsor-application/?package=flyer">Choose flyer</a></article>
     <article class="sponsor-option"><h3>Staff meal sponsorship</h3><p class="sponsor-price">$50</p><p>Help provide a meal for our staff.</p>{% if sponsorshipCheckout.meal and site.sale_start == '2027-04-11' %}<a class="btn sponsor-cta" href="{{ sponsorshipCheckout.meal }}">Sponsor a meal</a>{% else %}<button class="btn sponsor-cta" type="button" disabled>Sponsor a meal</button>{% endif %}</article>
   </div>

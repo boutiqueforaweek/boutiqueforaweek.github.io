@@ -20,7 +20,7 @@
       <option value="">Select a package</option>
       <option value="presenting-venue">Presenting Venue Sponsor — $5,000</option>
       <option value="community-venue">Community Venue Sponsor — $1,000</option>
-      <option value="sponsor-bundle">Sponsor Table Bundle — $250</option><option value="weeklong-table">Weeklong sponsor table — $125</option><option value="two-day-table">Two-day sponsor table — $75</option>
+      <option value="sponsor-bundle">Sponsor Table Bundle — $250</option>
     </select></div>
     <div id="app-locked-choice" hidden><p class="sponsor-small">Your selected sponsorship</p><p id="app-locked-label" class="sponsor-price"></p><input type="hidden" id="app-locked-package" name="package" disabled></div>
     <fieldset>
@@ -83,7 +83,7 @@
     document.getElementById('app-table-details').hidden = true;
     document.getElementById('sponsor-table').disabled = true;
     document.getElementById('app-terms').textContent = 'We’ll use the information you provide to arrange your sponsorship once payment is received.';
-  } else if (['presenting-venue', 'community-venue', 'sponsor-bundle', 'weeklong-table', 'two-day-table'].includes(chosen)) select.value = chosen;
+  } else if (['presenting-venue', 'community-venue', 'sponsor-bundle'].includes(chosen)) select.value = chosen;
   button.textContent = isPaid ? 'Continue to Square' : 'Submit application';
   // Only a receipt reference, offer and checkout URL are stored locally, never contact details.
   const pendingKey = 'bfaw-sponsor-submission:' + (isPaid ? chosen : 'application');

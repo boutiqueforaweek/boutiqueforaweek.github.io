@@ -21,7 +21,7 @@ test('three paid options map to fixed Square links, email goes only to Kendall a
 test('venue and table choices only send applications, never payment links',async()=>{
  let sent;
  const f=createHandler(async(_,init)=>{sent=JSON.parse(init.body);return Response.json({messageId:'sample'})});
- for (const pkg of ['presenting-venue','community-venue','sponsor-bundle','vendor-bundle','weeklong-table','two-day-table']) {
+ for (const pkg of ['presenting-venue','community-venue','sponsor-bundle','vendor-bundle']) {
   const response=await f(req({...valid,package:pkg}),env);
   assert.deepEqual(await response.json(),{ok:true});
   assert.match(sent.textContent,/capacity and availability/);
@@ -29,7 +29,7 @@ test('venue and table choices only send applications, never payment links',async
 });
 test('invalid inputs and missing origin or credentials fail before email',async()=>{
  const f=createHandler(async()=>{assert.fail('unexpected external email')});
- for (const data of [{...valid,contact_email:'a\r\nb@example.com'},{...valid,business_name:' '},{...valid,package:'meal'},{...valid,package:'__proto__'},{...valid,checkout:'https://evil.invalid'},{...valid,website:'javascript:alert(1)'},{...valid,website_check:'bot'},{...valid,notes:'x'.repeat(25000)}]) assert.equal((await f(req(data),env)).status,400);
+ for (const data of [{...valid,contact_email:'a\r\nb@example.com'},{...valid,business_name:' '},{...valid,package:'meal'},{...valid,package:'weeklong-table'},{...valid,package:'two-day-table'},{...valid,package:'__proto__'},{...valid,checkout:'https://evil.invalid'},{...valid,website:'javascript:alert(1)'},{...valid,website_check:'bot'},{...valid,notes:'x'.repeat(25000)}]) assert.equal((await f(req(data),env)).status,400);
  assert.equal((await f(req(valid,'https://evil.invalid'),env)).status,403);
  assert.equal((await f(req(),{...env,BREVO_API_KEY:''})).status,503);
  assert.equal((await f(req(),{...env,RATE_LIMIT:{limit:async()=>({success:false})}})).status,429);

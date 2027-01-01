@@ -3,8 +3,6 @@ export const packages = {
   'presenting-venue': { name: 'Presenting Venue Sponsor', price: 5000 },
   'community-venue': { name: 'Community Venue Sponsor', price: 1000 },
   'sponsor-bundle': { name: 'Sponsor Table Bundle', price: 250 },
-  'weeklong-table': { name: 'Weeklong sponsor table', price: 125 },
-  'two-day-table': { name: 'Two-day sponsor table', price: 75 },
   website: { name: 'Website sponsor', price: 75, checkout: 'https://square.link/u/4wqtOUnp' },
   email: { name: 'Email sponsor', price: 75, checkout: 'https://square.link/u/4YrTAh9e' },
   flyer: { name: 'Shopping bag flyers', price: 60, checkout: 'https://square.link/u/mIXrAFmf' },
